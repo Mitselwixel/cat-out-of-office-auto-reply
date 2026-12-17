@@ -18,6 +18,10 @@ LINE = (
 
 
 def main() -> None:
+    # Fail loudly rather than write an entry the gate would reject:
+    # one line, 1 to 200 characters, not only white space.
+    if not 1 <= len(LINE) <= 200 or "\n" in LINE or not LINE.strip():
+        raise SystemExit(f"line breaks the gate: {len(LINE)} characters")
     # A permissive umask keeps the output readable by the grader,
     # which reads it as a different user than the one running us.
     os.umask(0o022)
